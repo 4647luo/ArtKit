@@ -1,0 +1,49 @@
+name: Temp upload r37 mirror fix
+on:
+  push:
+    paths:
+      - .github/workflows/temp-r37-mirror.yml
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download files
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/VLyAGrSetd" -o /tmp/ArtKit-Setup-1.0.0.exe
+          curl -fL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/IZ9oUkerZ7" -o frontend/src/lib/supporters.ts
+          curl -fL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/aDv3gAaSnd" -o frontend/src/components/settings/SupportPanel.tsx
+          test "$(stat -c%s /tmp/ArtKit-Setup-1.0.0.exe)" -eq 34054656
+          ls -l /tmp/ArtKit-Setup-1.0.0.exe frontend/src/lib/supporters.ts frontend/src/components/settings/SupportPanel.tsx
+      - name: Commit source changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/src/lib/supporters.ts frontend/src/components/settings/SupportPanel.tsx
+          if git diff --cached --quiet; then
+            echo "source unchanged"
+          else
+            git commit -m "支持赞赏名单国内镜像回退"
+            git push origin HEAD:main
+          fi
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.0.0 /tmp/ArtKit-Setup-1.0.0.exe --clobber
+          gh release view v1.0.0 --json assets --jq '.assets[] | [.name, .size] | @tsv'
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git pull --rebase origin main
+          git rm .github/workflows/temp-r37-mirror.yml
+          git commit -m "清理临时发布工作流"
+          git push origin HEAD:main
