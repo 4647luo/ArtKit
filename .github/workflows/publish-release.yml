@@ -1,0 +1,53 @@
+name: Publish ArtKit 1.0.0 release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download installer
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/JxhUfDrjgJ" -o ArtKit-Setup-1.0.0.exe
+          echo "d809843ba14c13582b47fc417a14caa9b5ed1c21ef00eb27fe7981648e0efca2  ArtKit-Setup-1.0.0.exe" | sha256sum -c -
+
+      - name: Remove temporary workflow and push cleanup
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/publish-release.yml
+          git commit -m "Remove temporary release workflow"
+          git push
+
+      - name: Create GitHub Release with installer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/release-notes.md <<'EOF'
+          ArtKit（铜锣烧工具箱）1.0.0 正式发布。
+
+          一款面向插画师、漫画创作者和数字绘画爱好者的 Windows 桌面绘画辅助工具箱。
+
+          主要功能：
+          1. 取色器：屏幕取色、调色工作台、色板、历史与收藏，支持与 Photoshop、CSP、优动漫 PAINT、SAI2、Krita、画世界 Pro 等软件颜色同步。
+          2. 找参考：多来源在线参考图搜索、筛选与预览，一键收藏或发送到画布 / 素材库。
+          3. 参考画布：独立的参考图画布，支持拖动缩放、透明度、置顶与自动保存。
+          4. 素材库：本地参考素材管理，支持分类、标签、收藏、搜索排序与批量整理。
+          5. 绘画辅助：透明悬浮参考图与辅助线覆盖层，支持单图悬浮、多图参考板、网格与九宫格等辅助线。
+
+          安装包：ArtKit-Setup-1.0.0.exe
+          系统要求：Windows 10（1809 及以上）/ Windows 11
+          EOF
+          gh release create "v1.0.0" "ArtKit-Setup-1.0.0.exe" --target main --title "ArtKit 1.0.0" --notes-file /tmp/release-notes.md
