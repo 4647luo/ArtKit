@@ -1,0 +1,9 @@
+[package]
+name = "artkit-system"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Windows system helpers: foreground window restore, cursor, no-activate windows, disk and shell utilities"
+
+[dependencies]
+windows.workspace = true

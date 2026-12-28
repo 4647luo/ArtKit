@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.image-converter",
+  "name": "图片格式转换",
+  "name_en": "Image Converter",
+  "version": "1.0.0",
+  "description": "批量转换 PNG、JPG、WebP 等图片格式，可调整尺寸与质量。",
+  "author": "ArtKit",
+  "category": "image",
+  "icon": "images",
+  "api_version": "1.0",
+  "permissions": ["file_dialog", "storage"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}

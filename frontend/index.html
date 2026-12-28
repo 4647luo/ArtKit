@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>铜锣烧工具箱</title>
+    <script>
+      // 透明窗口（取色遮罩 / 调色面板）在首帧绘制前就设透明底，避免打开瞬间闪白。
+      (function () {
+        try {
+          var w = new URLSearchParams(location.search).get("win");
+          if (w === "overlay" || w === "palette") document.documentElement.classList.add("ak-transparent");
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html.ak-transparent,
+      html.ak-transparent body,
+      html.ak-transparent #root {
+        background: transparent !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

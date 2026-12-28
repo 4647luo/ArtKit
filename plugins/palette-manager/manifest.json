@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.palette-manager",
+  "name": "调色板管理器",
+  "name_en": "Palette Manager",
+  "version": "1.0.0",
+  "description": "管理常用颜色、收藏配色和导入导出色卡。",
+  "author": "ArtKit",
+  "category": "color",
+  "icon": "palette",
+  "api_version": "1.0",
+  "permissions": ["storage", "file_dialog"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}

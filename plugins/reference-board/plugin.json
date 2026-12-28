@@ -1,0 +1,12 @@
+{
+  "runtime": "process",
+  "command": "bin/artkit-plugin-reference-board.exe",
+  "args": [
+    "--stdio"
+  ],
+  "capabilities": [
+    "reference-board",
+    "layout-store"
+  ],
+  "description": "参考画布独立进程后端：多画布创建 / 打开 / 重命名 / 删除，本地图片、剪贴板 dataURL 与在线原图导入、图片副本存储、画布布局与窗口状态持久化（board/index.json + board/boards/<id>/board.json + images/）。"
+}

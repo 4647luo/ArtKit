@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.image-color-extractor",
+  "name": "图片颜色提取",
+  "name_en": "Image Color Extractor",
+  "version": "1.0.0",
+  "description": "从参考图中提取主要颜色并生成可复用的色板。",
+  "author": "ArtKit",
+  "category": "image",
+  "icon": "image-down",
+  "api_version": "1.0",
+  "permissions": ["file_dialog", "storage"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "com.artkit.asset-library",
+  "name": "素材库",
+  "name_en": "Asset Library",
+  "version": "1.2.0",
+  "description": "整理、收藏本地绘画参考素材。",
+  "author": "ArtKit",
+  "category": "image",
+  "icon": "library",
+  "entry": "plugin.json",
+  "api_version": "1.0",
+  "min_host_version": "0.1.0",
+  "permissions": [
+    "file_dialog",
+    "clipboard",
+    "storage",
+    "plugin_comm"
+  ],
+  "dependencies": [],
+  "capabilities": [
+    "asset.library"
+  ],
+  "stage": "stable",
+  "status_text": "默认工具",
+  "shortcuts": [],
+  "compatibility": [
+    "Windows 10 / 11"
+  ],
+  "frontend": "ui",
+  "changelog": "v1.2.0（2026-12-25）\n- 素材库总文件夹下按分类层级创建真实同名文件夹（含多级子分类与「未分类」）；导入、移动、改名、删除分类/素材时自动同步，直接打开文件夹即可按分类浏览原图\n- 原图仍保留在 originals/ 作为权威副本，分类文件夹中的文件优先硬链接（失败自动复制），不额外占用双份空间；旧库升级后自动补齐分类文件夹\n\nv1.0.0（2026-12-21）\n- 新增独立本地素材库功能：SQLite 索引 + originals/ 原图库 + thumbs/ 缩略图缓存\n- 本地导入 / 拖拽 / 批量导入，导入时可选分类、标签、备注与来源信息\n- 多级文件夹、标签、收藏、1～5 星评分、设计项目集合\n- 搜索（名称 / 分类 / 标签 / 备注）、快捷入口、筛选与排序、网格 / 瀑布流 / 大图预览\n- 批量移动分类、添加标签、加入项目、收藏与删除；区分「从素材库移除」与「彻底删除本地文件」\n- 与查图功能通过宿主消息总线联动：画布图片一键存入素材库（可选分类 / 标签 / 备注），素材库图片重新加入参考图画布\n- 原图按原始字节保存，不重新压缩；缩略图按需懒加载并缓存"
+}

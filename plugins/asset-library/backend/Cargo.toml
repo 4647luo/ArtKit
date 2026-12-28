@@ -1,0 +1,20 @@
+[package]
+name = "artkit-plugin-asset-library"
+version = "1.2.0"
+edition.workspace = true
+license.workspace = true
+description = "ArtKit 素材库插件后端 — 本地优先的参考图素材索引、分类、搜索与缩略图缓存"
+
+[[bin]]
+name = "artkit-plugin-asset-library"
+path = "src/main.rs"
+
+[dependencies]
+artkit-plugin-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rusqlite.workspace = true
+image = { workspace = true, features = ["png", "jpeg", "gif", "webp", "bmp"] }

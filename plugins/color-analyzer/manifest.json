@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.color-analyzer",
+  "name": "色彩分析",
+  "name_en": "Color Analyzer",
+  "version": "1.0.0",
+  "description": "分析图片主色、色彩比例和颜色搭配，辅助构图与配色决策。",
+  "author": "ArtKit",
+  "category": "color",
+  "icon": "chart-pie",
+  "api_version": "1.0",
+  "permissions": ["file_dialog", "storage"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}

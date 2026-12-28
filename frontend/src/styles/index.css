@@ -1,0 +1,462 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* 功能 UI（plugins/.../ui）位于 frontend 目录之外，显式纳入 Tailwind 扫描，
+   确保功能页面新增的任意值类（max-w-[580px]、h-[112px] 等）与宿主一起编译。 */
+@source "../../../plugins";
+
+/* ArtKit x HeroUI v3 — design tokens.
+   @heroui/styles 提供语义变量与组件样式；这里用 ArtKit 原有品牌色覆盖，
+   保留原有 --ak-* 别名（旧功能样式 / 内联样式仍在使用），全部指向 HeroUI token。 */
+@theme inline {
+  --color-bg: var(--background);
+  --color-surface2: var(--surface-secondary);
+  --color-surface3: var(--surface-tertiary);
+  --color-fg: var(--foreground);
+  --color-borderstrong: var(--border-secondary);
+  --color-accenthover: var(--accent-hover);
+  --color-accentfg: var(--accent-foreground);
+  --color-ok: var(--success);
+  --color-warn: var(--warning);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+:root,
+:root[data-theme="light"],
+:root.light {
+  color-scheme: light;
+  --background: #f3f4f8;
+  --foreground: #151821;
+  --surface: #ffffff;
+  --surface-foreground: #151821;
+  --surface-secondary: #f1f3f8;
+  --surface-secondary-foreground: #151821;
+  --surface-tertiary: #e8ebf2;
+  --surface-tertiary-foreground: #151821;
+  --overlay: #ffffff;
+  --overlay-foreground: #151821;
+  --muted: #5f6879;
+  --default: #e9ecf3;
+  --default-foreground: #151821;
+  --field-background: #f5f6fa;
+  --field-foreground: #151821;
+  --field-placeholder: #7a8396;
+  --field-border: #dde1ea;
+  --field-border-width: 1px;
+  --field-shadow: none;
+  --border: #e1e5ee;
+  --separator: #e8ebf2;
+  --segment: #ffffff;
+  --segment-foreground: #151821;
+  --accent: #4f5bd5;
+  --accent-foreground: #ffffff;
+  --accent-hover: #4550c4;
+  --success: #17915c;
+  --success-foreground: #ffffff;
+  --warning: #b7791f;
+  --warning-foreground: #ffffff;
+  --danger: #d64545;
+  --danger-foreground: #ffffff;
+  --focus: #4f5bd5;
+  --backdrop: rgba(12, 16, 26, 0.42);
+  --radius: 0.625rem;
+  --field-radius: 0.625rem;
+  --surface-shadow: 0 0 0 1px rgba(20, 26, 48, 0.05), 0 1px 2px rgba(20, 26, 48, 0.05);
+  --overlay-shadow: 0 18px 48px rgba(15, 20, 40, 0.16), 0 2px 8px rgba(15, 20, 40, 0.08);
+  --ak-scroll: rgba(100, 110, 130, 0.32);
+}
+
+:root[data-theme="dark"],
+:root.dark {
+  color-scheme: dark;
+  --background: #0e1015;
+  --foreground: #eef1f7;
+  --surface: #161a22;
+  --surface-foreground: #eef1f7;
+  --surface-secondary: #1c212b;
+  --surface-secondary-foreground: #eef1f7;
+  --surface-tertiary: #252a36;
+  --surface-tertiary-foreground: #eef1f7;
+  --overlay: #1a1f29;
+  --overlay-foreground: #eef1f7;
+  --muted: #98a1b3;
+  --default: #252a36;
+  --default-foreground: #f1f3f8;
+  --field-background: #141821;
+  --field-foreground: #eef1f7;
+  --field-placeholder: #7f889a;
+  --field-border: #2b3140;
+  --field-border-width: 1px;
+  --field-shadow: none;
+  --border: #272d3b;
+  --separator: #20252f;
+  --segment: #252a36;
+  --segment-foreground: #eef1f7;
+  --accent: #7d8bff;
+  --accent-foreground: #0c0f1a;
+  --accent-hover: #93a0ff;
+  --success: #3bbf85;
+  --success-foreground: #07130d;
+  --warning: #e0a43a;
+  --warning-foreground: #1b1304;
+  --danger: #f06a6a;
+  --danger-foreground: #1c0707;
+  --focus: #7d8bff;
+  --backdrop: rgba(0, 0, 0, 0.55);
+  --surface-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --overlay-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --ak-scroll: rgba(160, 170, 190, 0.28);
+}
+
+/* 兼容旧 --ak-* 变量：全部指向 HeroUI 语义 token（随主题自动切换）。 */
+:root {
+  --ak-bg: var(--background);
+  --ak-surface: var(--surface);
+  --ak-surface2: var(--surface-secondary);
+  --ak-surface3: var(--surface-tertiary);
+  --ak-fg: var(--foreground);
+  --ak-muted: var(--muted);
+  --ak-border: var(--border);
+  --ak-border-strong: var(--border-secondary);
+  --ak-accent: var(--accent);
+  --ak-accent-hover: var(--accent-hover);
+  --ak-accent-fg: var(--accent-foreground);
+  --ak-accent-soft: var(--accent-soft);
+  --ak-danger: var(--danger);
+  --ak-danger-soft: var(--danger-soft);
+  --ak-ok: var(--success);
+  --ak-ok-soft: var(--success-soft);
+  --ak-warn: var(--warning);
+  --ak-warn-soft: var(--warning-soft);
+  --ak-shadow: var(--surface-shadow);
+  --ak-shadow-lg: var(--overlay-shadow);
+}
+
+/* 桌面工具观感：收敛 HeroUI 默认的大圆角（按钮胶囊 / 32px 卡片）为克制的 10–16px。 */
+.button {
+  border-radius: 10px;
+}
+.card {
+  border-radius: 14px;
+}
+.modal__dialog {
+  border-radius: 16px;
+}
+.alert {
+  border-radius: 12px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ak-scroll) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ak-scroll);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 32%, transparent);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ak-bg);
+  color: var(--ak-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ak-scroll) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ak-scroll);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: rgba(125, 139, 255, 0.35);
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--ak-accent);
+  outline-offset: 2px;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes ak-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ak-fade-in {
+  animation: ak-fade-in 0.18s ease-out both;
+}
+
+@keyframes ak-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.ak-pop {
+  animation: ak-pop 0.16s ease-out both;
+}
+
+@keyframes ak-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ak-spin {
+  animation: ak-spin 0.9s linear infinite;
+}
+
+@keyframes ak-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.ak-pulse {
+  animation: ak-pulse 1.6s ease-in-out infinite;
+}
+
+/* Overlay / result windows need a fully transparent page background. */
+html.ak-transparent,
+body.ak-transparent {
+  background: transparent !important;
+}
+html.ak-transparent body,
+html.ak-transparent #root {
+  background: transparent !important;
+}
+
+/* 紧凑滑块（查图工具栏）：把 HeroUI 默认 24px 拖块 / 20px 轨道收敛为桌面工具尺寸。 */
+.compact-slider.slider {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.compact-slider .slider__track {
+  height: 4px;
+  width: 100%;
+  border-left-width: 0;
+  border-right-width: 0;
+  border-radius: 999px;
+  background: var(--default);
+}
+.compact-slider .slider__fill {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.compact-slider .slider__thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.compact-slider .slider__thumb::after {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* ===================== 全局动效与按钮反馈 ===================== */
+@keyframes artkit-pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes artkit-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes artkit-soft-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+.button {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):not([disabled]),
+[role="button"]:not([aria-disabled="true"]),
+.button:not([data-disabled]) {
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled):not([disabled]):active,
+[role="button"]:not([aria-disabled="true"]):active,
+.button:not([data-disabled]):active {
+  transform: scale(0.97);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent, #3b82f6) 60%, transparent);
+  outline-offset: 2px;
+}
+
+/* 主按钮悬停轻微提亮与抬起 */
+button.bg-accent:not(:disabled):hover,
+.button--primary:not([data-disabled]):hover {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent, #3b82f6) 28%, transparent);
+}
+
+/* 弹窗 / 弹出层统一进场动效 */
+[role="dialog"],
+[data-ui-modal] > div,
+.artkit-modal-panel {
+  animation: artkit-pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-ui-modal] {
+  animation: artkit-fade-in 140ms ease-out both;
+}
+
+/* 卡片悬停反馈 */
+.artkit-card-hover {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+.artkit-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 性能模式：关闭动画、过渡、毛玻璃与多余阴影，保留全部功能与颜色同步，仅降低界面渲染开销。 */
+:root[data-perf="on"] *,
+:root[data-perf="on"] *::before,
+:root[data-perf="on"] *::after,
+:root[data-pressure="on"] *,
+:root[data-pressure="on"] *::before,
+:root[data-pressure="on"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  scroll-behavior: auto !important;
+}
+:root[data-perf="on"] .ak-perf-dim,
+:root[data-pressure="on"] .ak-perf-dim {
+  display: none !important;
+}
+

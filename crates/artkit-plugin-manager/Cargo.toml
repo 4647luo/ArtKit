@@ -1,0 +1,20 @@
+[package]
+name = "artkit-plugin-manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ArtKit plugin manager: discovery, installation, lifecycle, process isolation and RPC"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+tokio.workspace = true
+zip.workspace = true
+sha2.workspace = true
+hex.workspace = true
+artkit-plugin-api.workspace = true
+artkit-core.workspace = true
+artkit-storage.workspace = true
+artkit-system.workspace = true

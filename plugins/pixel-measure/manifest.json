@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.pixel-measure",
+  "name": "像素测量",
+  "name_en": "Pixel Measure",
+  "version": "1.0.0",
+  "description": "放大查看局部像素网格，统计选区尺寸、间距与边界。",
+  "author": "ArtKit",
+  "category": "image",
+  "icon": "scan",
+  "api_version": "1.0",
+  "permissions": ["screen_capture", "overlay_window"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}

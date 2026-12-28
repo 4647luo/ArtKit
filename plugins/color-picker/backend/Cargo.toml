@@ -1,0 +1,24 @@
+[package]
+name = "artkit-plugin-color-picker"
+version = "3.31.0"
+edition.workspace = true
+license.workspace = true
+description = "ArtKit Color Picker plugin backend (minimal screen pixel picker; isolated process speaking the ArtKit plugin protocol)"
+
+[[bin]]
+name = "artkit-plugin-color-picker"
+path = "src/main.rs"
+
+[dependencies]
+artkit-plugin-api.workspace = true
+artkit-color-engine.workspace = true
+artkit-screen-capture.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+sha2.workspace = true
+hex.workspace = true
+chrono.workspace = true
+rqrr = "0.11"
+windows.workspace = true

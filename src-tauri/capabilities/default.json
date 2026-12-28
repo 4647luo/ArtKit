@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "ArtKit 主窗口、取色遮罩窗口、结果面板、调色面板与插件浮动窗口的权限",
+  "windows": ["main", "result", "palette", "palette-module", "overlay-*", "pw-*"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-focus",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-minimize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-position",
+    "core:window:allow-set-size",
+    "core:window:allow-set-always-on-top",
+    "core:webview:allow-internal-toggle-devtools",
+    "dialog:default"
+  ]
+}

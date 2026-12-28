@@ -1,0 +1,11 @@
+{
+  "runtime": "process",
+  "command": "bin/artkit-plugin-asset-library.exe",
+  "args": [
+    "--stdio"
+  ],
+  "capabilities": [
+    "asset.library"
+  ],
+  "description": "素材库独立进程后端：本地图片导入、原图留存、缩略图生成与缓存、多级文件夹 / 标签 / 项目集合、收藏评分、搜索筛选排序，以及与查图功能的消息总线联动。"
+}

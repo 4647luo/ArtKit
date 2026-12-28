@@ -1,0 +1,10 @@
+[package]
+name = "artkit-color-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Color sampling helpers and accurate conversions (HEX/RGB/RGBA/HSL/HSV/CMYK via Windows ICM)"
+
+[dependencies]
+serde.workspace = true
+log.workspace = true

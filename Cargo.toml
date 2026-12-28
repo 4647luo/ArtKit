@@ -1,0 +1,93 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/artkit-plugin-api",
+    "crates/artkit-color-engine",
+    "crates/artkit-core",
+    "crates/artkit-settings",
+    "crates/artkit-storage",
+    "crates/artkit-screen-capture",
+    "crates/artkit-system",
+    "crates/artkit-plugin-manager",
+    "plugins/color-picker/backend",
+    "plugins/reference-finder/backend",
+    "plugins/reference-board/backend",
+    "plugins/asset-library/backend",
+    "plugins/auto-save/backend",
+    "plugins/brush-boost/backend",
+    "plugins/drawing-assistant/backend",
+    "src-tauri",
+    "installer/src-tauri",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["ArtKit"]
+
+[workspace.dependencies]
+artkit-plugin-api = { path = "crates/artkit-plugin-api" }
+artkit-color-engine = { path = "crates/artkit-color-engine" }
+artkit-core = { path = "crates/artkit-core" }
+artkit-settings = { path = "crates/artkit-settings" }
+artkit-storage = { path = "crates/artkit-storage" }
+artkit-screen-capture = { path = "crates/artkit-screen-capture" }
+artkit-system = { path = "crates/artkit-system" }
+artkit-plugin-manager = { path = "crates/artkit-plugin-manager" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+sha2 = "0.10"
+hex = "0.4"
+rusqlite = { version = "0.32", features = ["bundled"] }
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+base64 = "0.22"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "io-util", "fs"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Performance",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_ProcessStatus",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+] }
+
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2" }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+debug = false
+incremental = false
+# 说明：不启用 panic = "abort"，因为取色器适配器使用 catch_unwind 隔离异常。

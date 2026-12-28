@@ -1,0 +1,16 @@
+[package]
+name = "artkit-plugin-brush-boost"
+version = "2.4.0"
+edition.workspace = true
+license.workspace = true
+description = "ArtKit 优动漫 PAINT / CSP 性能优化功能后端：真实采样、CPU 单核/多核与 GPU 基准、纹理笔刷并行评估、外部适配（CPU 亲和性/优先级、Windows 高性能 GPU 偏好）、智能资源调度"
+
+[[bin]]
+name = "artkit-plugin-brush-boost"
+path = "src/main.rs"
+
+[dependencies]
+artkit-plugin-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+windows.workspace = true

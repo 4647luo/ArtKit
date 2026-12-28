@@ -1,0 +1,12 @@
+{
+  "runtime": "process",
+  "command": "bin/artkit-plugin-brush-boost.exe",
+  "args": [
+    "--stdio"
+  ],
+  "capabilities": [
+    "brush-boost"
+  ],
+  "description": "适配 CSP 和优动漫的笔刷优化，当前为测试阶段，有概率出现 bug，不建议安装。",
+  "version": "0.5.3"
+}

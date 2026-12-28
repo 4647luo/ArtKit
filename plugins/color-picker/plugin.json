@@ -1,0 +1,18 @@
+{
+  "runtime": "process",
+  "command": "bin/artkit-plugin-color-picker.exe",
+  "args": [
+    "--stdio"
+  ],
+  "capabilities": [
+    "picker",
+    "history",
+    "favorites",
+    "inject",
+    "inject-adapters",
+    "plugin-bridge",
+    "export"
+  ],
+  "description": "取色器（3.4 调色面板版）独立进程后端：真实屏幕抓取与单像素采样、最近取色记录（SQLite，最多 10 条），取色确认后通过 Photoshop CEP、CSP Companion Mode、优动漫 PAINT 颜色槽、PaintTool SAI 2 内存颜色槽自动写入当前绘画软件前景色并回读校验，也支持把取色器内的当前/历史颜色写回软件；SAI1 识别窗口但无可靠写入通道，统一以剪贴板 HEX 兜底。",
+  "version": "0.4.5"
+}

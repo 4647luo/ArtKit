@@ -1,0 +1,23 @@
+{
+  "name": "artkit-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ArtKit — modular painting assistant toolbox (workspace root)",
+  "workspaces": [
+    "frontend",
+    "installer"
+  ],
+  "scripts": {
+    "dev": "npm --workspace frontend run dev",
+    "build:frontend": "npm --workspace frontend run build",
+    "build:installer-ui": "npm --workspace installer run build",
+    "tauri": "tauri",
+    "icons": "tauri icon resources/icon-source.png -o src-tauri/icons",
+    "pack:plugins": "node scripts/pack-plugins.mjs",
+    "stage:payload": "node scripts/stage-payload.mjs",
+    "build:release": "node scripts/build-release.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "runtime": "process",
+  "command": "bin/artkit-plugin-auto-save.exe",
+  "args": [
+    "--stdio"
+  ],
+  "capabilities": [
+    "auto-save"
+  ],
+  "description": "自动保存独立进程后端：进程识别、前台窗口校验、保存快捷键解析与 SendInput 模拟按键、间隔调度与设置持久化（plugin-data/com.artkit.auto-save/settings.json）。"
+}

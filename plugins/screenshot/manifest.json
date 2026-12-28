@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.screenshot",
+  "name": "屏幕截图",
+  "name_en": "Screenshot",
+  "version": "1.0.0",
+  "description": "框选、滚动或全屏截图，自动复制到剪贴板并保存到指定目录。",
+  "author": "ArtKit",
+  "category": "productivity",
+  "icon": "camera",
+  "api_version": "1.0",
+  "permissions": ["screen_capture", "clipboard", "storage", "global_shortcut"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}

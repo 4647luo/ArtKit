@@ -1,0 +1,32 @@
+{
+  "id": "com.artkit.reference-board",
+  "name": "参考画布",
+  "name_en": "Reference Board",
+  "version": "1.1.0",
+  "description": "多画布参考图整理：新建、打开、保存画布，单图 / 多图浮窗，与找参考、素材库联动。",
+  "author": "ArtKit",
+  "category": "image",
+  "icon": "layout-grid",
+  "entry": "plugin.json",
+  "api_version": "1.0",
+  "min_host_version": "0.1.0",
+  "permissions": [
+    "network",
+    "file_dialog",
+    "clipboard",
+    "storage",
+    "floating_window",
+    "plugin_comm"
+  ],
+  "dependencies": [],
+  "capabilities": [
+    "reference.board"
+  ],
+  "stage": "stable",
+  "status_text": "默认工具",
+  "compatibility": [
+    "Windows 10 / 11"
+  ],
+  "frontend": "ui",
+  "changelog": "v1.0.0（2026-12-22）\n- 从「找参考」拆分为独立功能「参考画布」，拥有独立后端进程与数据目录\n- 多画布管理：新建、打开、重命名、删除画布；画布布局与窗口状态自动保存\n- 添加本地图片、拖拽导入、Ctrl+V 粘贴、拖动 / 缩放 / 透明度调整\n- 支持单图浮窗与多图画布浮窗（均可置顶）\n- 与「找参考」联动：搜索结果可一键加入当前画布，或直接打开单图浮窗\n- 与「素材库」双向联动：素材可加入画布，画布图片可存入素材库并保留来源 / 作者信息"
+}

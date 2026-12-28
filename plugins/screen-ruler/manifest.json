@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.screen-ruler",
+  "name": "屏幕标尺",
+  "name_en": "Screen Ruler",
+  "version": "1.0.0",
+  "description": "测量屏幕像素距离、角度和区域尺寸，支持旋转与多显示器。",
+  "author": "ArtKit",
+  "category": "painting",
+  "icon": "ruler",
+  "api_version": "1.0",
+  "permissions": ["screen_capture", "overlay_window"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}

@@ -1,0 +1,58 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ],
+      "@plugin/color-picker": [
+        "../plugins/color-picker/ui/index.ts"
+      ],
+      "@plugin/reference-finder": [
+        "../plugins/reference-finder/ui/index.ts"
+      ],
+      "@plugin/reference-board": [
+        "../plugins/reference-board/ui/index.ts"
+      ],
+      "@plugin/asset-library": [
+        "../plugins/asset-library/ui/index.ts"
+      ],
+      "@plugin/drawing-assistant": [
+        "../plugins/drawing-assistant/ui/index.ts"
+      ],
+      "@plugin/auto-save": [
+        "../plugins/auto-save/ui/index.ts"
+      ],
+      "@plugin/brush-boost": [
+        "../plugins/brush-boost/ui/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../plugins/color-picker/ui",
+    "../plugins/reference-finder/ui",
+    "../plugins/reference-board/ui",
+    "../plugins/asset-library/ui",
+    "../plugins/drawing-assistant/ui"
+  ]
+}

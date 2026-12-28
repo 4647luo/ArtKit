@@ -1,0 +1,11 @@
+{
+  "runtime": "process",
+  "command": "bin/artkit-plugin-reference-finder.exe",
+  "args": [
+    "--stdio"
+  ],
+  "capabilities": [
+    "reference-search"
+  ],
+  "description": "找参考独立进程后端：花瓣网 / Pinterest / Pixiv / 自定义网站搜图、HTML 与 JSON 图片解析、缩略图与预览图代理、关键词英日翻译（search.json 保存来源开关、过滤与自定义网站）。"
+}

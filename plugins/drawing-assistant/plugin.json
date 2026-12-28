@@ -1,0 +1,7 @@
+{
+  "runtime": "process",
+  "command": "bin/artkit-plugin-drawing-assistant.exe",
+  "args": [],
+  "capabilities": ["board.reference.open"],
+  "description": "Drawing Assistant backend: floating reference boards, imported images and saved layouts."
+}

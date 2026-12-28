@@ -1,0 +1,12 @@
+[package]
+name = "artkit-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared ArtKit core primitives: paths, errors and logging"
+
+[dependencies]
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+chrono.workspace = true

@@ -1,0 +1,27 @@
+{
+  "id": "com.artkit.auto-save",
+  "name": "自动保存",
+  "name_en": "Auto Save",
+  "version": "1.0.0",
+  "description": "自动识别六款绘画软件与自定义程序，按间隔模拟按下保存快捷键（默认 Ctrl+S），只在目标软件位于前台并打开文档时触发。",
+  "author": "ArtKit",
+  "category": "painting",
+  "icon": "save",
+  "entry": "plugin.json",
+  "api_version": "1.0",
+  "min_host_version": "0.3.0",
+  "permissions": [
+    "storage"
+  ],
+  "dependencies": [],
+  "capabilities": [
+    "auto-save"
+  ],
+  "stage": "stable",
+  "status_text": "默认工具",
+  "compatibility": [
+    "Windows 10 / 11"
+  ],
+  "frontend": "ui",
+  "changelog": "v1.0.0（2026-12-26）\n- 新增自动保存功能：自动识别 Photoshop、CSP、优动漫 PAINT、SAI2、Krita、画世界 Pro，并支持添加自定义软件（名称 + 程序名/完整路径 + 保存快捷键）\n- 按设定间隔模拟按下保存快捷键（默认 Ctrl+S，可逐个软件修改），仅在目标软件位于前台且像文档窗口时触发，不抢焦点\n- 页面显示运行中的目标软件、上次保存结果与错误提示，支持立即保存一次测试"
+}

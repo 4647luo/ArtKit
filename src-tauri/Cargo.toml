@@ -1,0 +1,48 @@
+[package]
+name = "artkit-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ArtKit — modular painting assistant toolbox (main application)"
+
+[lib]
+name = "artkit_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Embeds frontend/dist into the executable (loaded via the Tauri asset protocol
+# instead of the Vite dev server). Release builds MUST enable this feature —
+# `scripts/build-release.mjs` passes `--features tauri/custom-protocol`.
+custom-protocol = ["tauri/custom-protocol"]
+
+[[bin]]
+name = "ArtKit"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+serde_json.workspace = true
+
+[dependencies]
+tauri = { workspace = true, features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut.workspace = true
+tauri-plugin-clipboard-manager.workspace = true
+tauri-plugin-autostart.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-single-instance.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+artkit-core.workspace = true
+artkit-color-engine.workspace = true
+artkit-plugin-api.workspace = true
+artkit-plugin-manager.workspace = true
+artkit-screen-capture.workspace = true
+artkit-settings.workspace = true
+artkit-storage.workspace = true
+artkit-system.workspace = true
+windows.workspace = true
+zip.workspace = true
+ureq.workspace = true

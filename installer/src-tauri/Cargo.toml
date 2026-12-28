@@ -1,0 +1,26 @@
+[package]
+name = "artkit-installer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ArtKit Windows setup wizard (plugin selection, install, uninstall)"
+
+[[bin]]
+name = "ArtKitSetup"
+path = "src/main.rs"
+
+[features]
+# Embeds installer/dist into the setup executable (see src-tauri/Cargo.toml of the main app).
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+tauri = { workspace = true }
+tauri-plugin-dialog.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+artkit-plugin-api.workspace = true
+artkit-system.workspace = true

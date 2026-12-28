@@ -1,0 +1,53 @@
+{
+  "description": "ArtKit 默认功能清单（唯一数据源）：打包脚本 scripts/pack-plugins.mjs、主程序 src-tauri/build.rs、安装器 installer/src-tauri/src/ops.rs 都从本文件读取，避免新增/调整功能时漏改。",
+  "features": [
+    {
+      "folder": "color-picker",
+      "id": "com.artkit.color-picker",
+      "name": "取色器",
+      "nameEn": "Color Picker",
+      "exe": "artkit-plugin-color-picker.exe",
+      "recommended": true
+    },
+    {
+      "folder": "reference-finder",
+      "id": "com.artkit.reference-finder",
+      "name": "找参考",
+      "nameEn": "Reference Finder",
+      "exe": "artkit-plugin-reference-finder.exe",
+      "recommended": true
+    },
+    {
+      "folder": "reference-board",
+      "id": "com.artkit.reference-board",
+      "name": "参考画布",
+      "nameEn": "Reference Board",
+      "exe": "artkit-plugin-reference-board.exe",
+      "recommended": true
+    },
+    {
+      "folder": "asset-library",
+      "id": "com.artkit.asset-library",
+      "name": "素材库",
+      "nameEn": "Asset Library",
+      "exe": "artkit-plugin-asset-library.exe",
+      "recommended": true
+    },
+    {
+      "folder": "auto-save",
+      "id": "com.artkit.auto-save",
+      "name": "自动保存",
+      "nameEn": "Auto Save",
+      "exe": "artkit-plugin-auto-save.exe",
+      "recommended": true
+    },
+    {
+      "folder": "brush-boost",
+      "id": "com.artkit.brush-boost",
+      "name": "性能优化",
+      "nameEn": "Performance Optimizer",
+      "exe": "artkit-plugin-brush-boost.exe",
+      "recommended": true
+    }
+  ]
+}

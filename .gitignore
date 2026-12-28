@@ -1,0 +1,10 @@
+/target
+/dist
+node_modules
+frontend/node_modules
+installer/node_modules
+installer/src-tauri/payload
+**/*.rs.bk
+.DS_Store
+Thumbs.db
+*.log

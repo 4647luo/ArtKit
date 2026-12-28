@@ -1,0 +1,14 @@
+{
+  "id": "com.artkit.color-converter",
+  "name": "颜色格式转换",
+  "name_en": "Color Converter",
+  "version": "1.0.0",
+  "description": "在 HEX、RGB、HSL、HSV、CMYK 与常见色卡格式之间批量互转。",
+  "author": "ArtKit",
+  "category": "color",
+  "icon": "repeat",
+  "api_version": "1.0",
+  "permissions": ["clipboard", "storage"],
+  "stage": "planned",
+  "status_text": "即将推出"
+}
