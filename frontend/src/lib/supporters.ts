@@ -12,6 +12,15 @@ export const SUPPORTERS_MAX = 500;
 
 export const DEFAULT_SUPPORTERS_URL = "https://cdn.jsdelivr.net/gh/4647luo/ArtKit@main/supporters.csv";
 export const SUPPORTERS_FALLBACK_URL = "https://raw.githubusercontent.com/4647luo/ArtKit/main/supporters.csv";
+// 国内可访问的镜像地址：按顺序尝试，任意一个成功即停止；自定义链接仍只用用户自己的地址。
+export const SUPPORTERS_MIRROR_URLS = [
+  "https://fastly.jsdelivr.net/gh/4647luo/ArtKit@main/supporters.csv",
+  DEFAULT_SUPPORTERS_URL,
+  "https://gcore.jsdelivr.net/gh/4647luo/ArtKit@main/supporters.csv",
+  "https://testingcf.jsdelivr.net/gh/4647luo/ArtKit@main/supporters.csv",
+  "https://gh-proxy.com/https://raw.githubusercontent.com/4647luo/ArtKit/main/supporters.csv",
+  SUPPORTERS_FALLBACK_URL,
+];
 
 export type SupporterEntry = {
   name: string;
@@ -487,10 +496,22 @@ export function formatSupporterAmount(amount: number | null): string {
   return `¥${s}`;
 }
 
+export function isBuiltInSupporterUrl(url: string): boolean {
+  const u = url.trim();
+  return u === DEFAULT_SUPPORTERS_URL || u === SUPPORTERS_FALLBACK_URL || SUPPORTERS_MIRROR_URLS.includes(u);
+}
+
+export function supporterUrlCandidates(url: string): string[] {
+  const u = url.trim();
+  if (!u) return [];
+  if (isBuiltInSupporterUrl(u)) return SUPPORTERS_MIRROR_URLS.slice();
+  return [u];
+}
+
 export function loadSupporterUrl(): string {
   try {
-    const saved = localStorage.getItem(SUPPORTERS_URL_KEY);
-    return saved && saved.trim() ? saved.trim() : DEFAULT_SUPPORTERS_URL;
+    const saved = localStorage.getItem(SUPPORTERS_URL_KEY)?.trim() ?? "";
+    return saved && !isBuiltInSupporterUrl(saved) ? saved : DEFAULT_SUPPORTERS_URL;
   } catch {
     return DEFAULT_SUPPORTERS_URL;
   }
@@ -498,8 +519,9 @@ export function loadSupporterUrl(): string {
 
 export function saveSupporterUrl(url: string) {
   try {
-    if (url.trim()) localStorage.setItem(SUPPORTERS_URL_KEY, url.trim());
-    else localStorage.removeItem(SUPPORTERS_URL_KEY);
+    const u = url.trim();
+    if (!u || isBuiltInSupporterUrl(u)) localStorage.removeItem(SUPPORTERS_URL_KEY);
+    else localStorage.setItem(SUPPORTERS_URL_KEY, u);
   } catch {
     /* ignore */
   }
@@ -525,7 +547,11 @@ export function loadSupporterCache(url: string): SupporterCache | null {
     const raw = localStorage.getItem(SUPPORTERS_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<SupporterCache> & { names?: unknown; boards?: unknown };
-    if (!parsed || parsed.url !== url) return null;
+    if (!parsed) return null;
+    const cachedUrl = typeof parsed.url === "string" ? parsed.url : "";
+    const sameSource =
+      cachedUrl === url || (isBuiltInSupporterUrl(cachedUrl) && isBuiltInSupporterUrl(url));
+    if (!sameSource) return null;
     let boards: SupporterBoards;
     if (parsed.boards && typeof parsed.boards === "object") {
       const b = parsed.boards as Record<string, unknown>;
@@ -543,7 +569,7 @@ export function loadSupporterCache(url: string): SupporterCache | null {
       ? parsed.names.map((n) => cleanName(n)).filter(Boolean).slice(0, SUPPORTERS_MAX)
       : parseSupporters(JSON.stringify(boards));
     if (boards.monthly.length === 0 && boards.total.length === 0 && names.length === 0) return null;
-    return { url: parsed.url, names, boards, updatedAt: Number(parsed.updatedAt) || 0 };
+    return { url, names, boards, updatedAt: Number(parsed.updatedAt) || 0 };
   } catch {
     return null;
   }
@@ -559,7 +585,5 @@ export function saveSupporterCache(cache: SupporterCache) {
 
 export function mirrorSupportersUrl(url: string): string | null {
   const u = url.trim();
-  if (u === DEFAULT_SUPPORTERS_URL) return SUPPORTERS_FALLBACK_URL;
-  if (u === SUPPORTERS_FALLBACK_URL) return DEFAULT_SUPPORTERS_URL;
-  return null;
+  return supporterUrlCandidates(u).find((candidate) => candidate !== u) ?? null;
 }

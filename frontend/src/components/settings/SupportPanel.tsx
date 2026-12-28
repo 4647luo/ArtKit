@@ -7,10 +7,10 @@ import {
   formatSupporterMonth,
   loadSupporterCache,
   loadSupporterUrl,
-  mirrorSupportersUrl,
   parseSupporterBoards,
   saveSupporterCache,
   saveSupporterUrl,
+  supporterUrlCandidates,
   type SupporterBoards,
 } from "@/lib/supporters";
 
@@ -45,20 +45,28 @@ export function SupportPanel({ active }: { active: boolean }) {
     setSupportersBusy(true);
     setSupportersError("");
     try {
-      let raw: string;
-      try {
-        raw = await api.fetchPublicText(target);
-      } catch (firstError) {
-        const firstMsg = errText(firstError);
-        const mirror = mirrorSupportersUrl(target);
-        // 404 说明仓库里确实还没有文件，不再绕到备用域名等第二次超时。
-        if (!mirror || /404|not\s*found/i.test(firstMsg)) throw firstError;
-        raw = await api.fetchPublicText(mirror);
+      const candidates = supporterUrlCandidates(target);
+      let lastError: unknown = null;
+      let boards: SupporterBoards | null = null;
+      for (const candidate of candidates) {
+        if (reqId !== supportersReqRef.current) return;
+        try {
+          const raw = await api.fetchPublicText(candidate);
+          if (reqId !== supportersReqRef.current) return;
+          const parsed = parseSupporterBoards(raw);
+          if (parsed.monthly.length === 0 && parsed.total.length === 0) {
+            lastError = new Error("链接里没有解析到名单，请检查表格格式（昵称/金额/日期，或 榜单/排名/昵称/金额/月份）");
+            continue;
+          }
+          boards = parsed;
+          break;
+        } catch (e) {
+          lastError = e;
+        }
       }
       if (reqId !== supportersReqRef.current) return;
-      const boards = parseSupporterBoards(raw);
-      if (boards.monthly.length === 0 && boards.total.length === 0) {
-        throw new Error("链接里没有解析到名单，请检查表格格式（昵称/金额/日期，或 榜单/排名/昵称/金额/月份）");
+      if (!boards) {
+        throw lastError instanceof Error ? lastError : new Error(String(lastError ?? "获取远程名单失败"));
       }
       const updatedAt = Date.now();
       const names: string[] = [];
