@@ -1,3 +1,7 @@
+<p align="center">
+  <b>简体中文</b> · <a href="./README.zh-TW.md">繁體中文</a> · <a href="./README.en.md">English</a> · <a href="./README.ja.md">日本語</a> · <a href="./README.ru.md">Русский</a> · <a href="./README.ko.md">한국어</a> · <a href="./README.es.md">Español</a> · <a href="./README.pt.md">Português</a> · <a href="./README.vi.md">Tiếng Việt</a>
+</p>
+
 # ArtKit
 
 **ArtKit（铜锣烧工具箱）** 是一款面向插画师、漫画创作者与数字绘画爱好者的 Windows 桌面绘画辅助工具箱。
@@ -83,5 +87,3 @@ npm run build:release
 ```
 
 更多技术文档见 [`docs/`](docs/)。
-
-
