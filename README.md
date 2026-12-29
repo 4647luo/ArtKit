@@ -69,6 +69,7 @@
 - 邮箱：lianjingup@outlook.com
 - QQ 群：1134997677
 - 问题反馈：[GitHub Issues](https://github.com/4647luo/ArtKit/issues)
+- 爱发电：https://ifdian.net/a/ArtKit
 
 如果 ArtKit 对你有帮助，欢迎在软件内赞赏支持。
 
@@ -82,3 +83,5 @@ npm run build:release
 ```
 
 更多技术文档见 [`docs/`](docs/)。
+
+
