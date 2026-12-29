@@ -69,7 +69,7 @@
 - 邮箱：lianjingup@outlook.com
 - QQ 群：1134997677
 - 问题反馈：[GitHub Issues](https://github.com/4647luo/ArtKit/issues)
-- 爱发电：https://ifdian.net/a/ArtKit
+- 爱发电：https://ifdian.net/a/ArtKit （捐赠支持本项目）
 
 如果 ArtKit 对你有帮助，欢迎在软件内赞赏支持。
 
