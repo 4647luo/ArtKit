@@ -1,5 +1,5 @@
 <p align="center">
-  <b>简体中文</b> · <a href="./README.zh-TW.md">繁體中文</a> · <a href="./README.en.md">English</a> · <a href="./README.ja.md">日本語</a> · <a href="./README.ru.md">Русский</a> · <a href="./README.ko.md">한국어</a> · <a href="./README.es.md">Español</a> · <a href="./README.pt.md">Português</a> · <a href="./README.vi.md">Tiếng Việt</a>
+  <b>简体中文</b> · <a href="./docs/i18n/README.zh-TW.md">繁體中文</a> · <a href="./docs/i18n/README.en.md">English</a> · <a href="./docs/i18n/README.ja.md">日本語</a> · <a href="./docs/i18n/README.ru.md">Русский</a> · <a href="./docs/i18n/README.ko.md">한국어</a> · <a href="./docs/i18n/README.es.md">Español</a> · <a href="./docs/i18n/README.pt.md">Português</a> · <a href="./docs/i18n/README.vi.md">Tiếng Việt</a>
 </p>
 
 # ArtKit
@@ -74,7 +74,7 @@
 - QQ 群：1134997677
 - 问题反馈：[GitHub Issues](https://github.com/4647luo/ArtKit/issues)
 - 爱发电：https://ifdian.net/a/ArtKit
-- ko-fi : https://ko-fi.com/artkit100    （捐赠支持本项目）
+- Ko-fi：https://ko-fi.com/artkit100（捐赠支持本项目）
 
 如果 ArtKit 对你有帮助，欢迎在软件内赞赏支持。
 
